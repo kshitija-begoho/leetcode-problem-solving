@@ -37,51 +37,10 @@ Constraints:
 chars[i] is a lowercase English letter, uppercase English letter, digit, or symbol.*/
 public class StringCompression {
 
-    // Method signature expected by tests. Intentionally not implemented here per user's request.
     public int compress(char[] chars) {
 
-        if(chars.length == 1)
-        {
-            return 1;
-        }
-        int arrayCount = 1;
-        //Algorithm
-        //Step 1: start 2 consecutive patterns
-        int start = 0;
-        int consc = 1;
-        int writePointer = 1;
-        int conscCount = 1;
-        while(start < chars.length && consc < chars.length)
-        {
-           if(chars[start] == chars[consc])
-           {
-               conscCount++;
-               start++;
-           }
-           else if (consc == chars.length-1)
-           {
-               conscCount = 1;
-               arrayCount++;
-           }
-           else if(chars[start] != chars[consc]){
-if(conscCount > 1) {
-    arrayCount += findConsCountLength(conscCount);
-}
-               conscCount = 1;
-               arrayCount++;
-           }
-           start++;
-           consc++;
-        }
-        if(conscCount > 1) {
-            arrayCount += findConsCountLength(conscCount);
-        }
-        return arrayCount;
+
     }
 
-    private int findConsCountLength(int conscCount) {
-        //find no of digits
-        return Integer.toString(conscCount).length();
-    }
 
 }
