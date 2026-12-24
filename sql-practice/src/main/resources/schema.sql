@@ -12,7 +12,7 @@ CREATE TABLE merchants (
     category  VARCHAR(20)  NOT NULL
 );
 
--- multiplier per category. Not every category has a row (OTHER is missing on purpose).
+-- multiplier per category. OTHER is missing on purpose, and GAS has no merchants yet.
 CREATE TABLE rewards_rules (
     category    VARCHAR(20) PRIMARY KEY,
     multiplier  INT         NOT NULL

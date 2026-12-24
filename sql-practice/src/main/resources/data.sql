@@ -12,7 +12,7 @@ INSERT INTO merchants VALUES
  ('M4','Whole Foods',  'GROCERY'),
  ('M5','Never Used Co','OTHER');
 
-INSERT INTO rewards_rules VALUES ('RESTAURANT',3), ('TRAVEL',2), ('GROCERY',1);
+INSERT INTO rewards_rules VALUES ('RESTAURANT',3), ('TRAVEL',2), ('GROCERY',1), ('GAS',2);
 
 INSERT INTO transactions VALUES
  ('T01','U1','M1',  19.99, DATE '2026-11-01'),

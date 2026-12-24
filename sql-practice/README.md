@@ -1,6 +1,6 @@
 # SQL practice
 
-25 small queries on one rewards dataset. Each file in `sql/` has the task written at the top. Write the query under it, then run its test.
+36 small SQL tasks on one rewards dataset (33 queries and 3 data changes). Each file in `sql/` has the task written at the top. Write the query under it, then run its test.
 
 ## Setup (once)
 Same as `bilt-rewards-drill`: **File → Open → `sql-practice/build.gradle` → Open as Project**. The database is in-memory H2, so there's nothing to install.
@@ -16,12 +16,12 @@ Time yourself. Aim for **under 5 minutes a query** by the end. Say the plan out 
 ## The data (`src/main/resources/data.sql`)
 - `users(id, name, city, signup_date, referred_by)`: `referred_by` points to another user (self join).
 - `merchants(id, name, category)`: categories RESTAURANT, TRAVEL, GROCERY, OTHER.
-- `rewards_rules(category, multiplier)`: OTHER is missing on purpose.
+- `rewards_rules(category, multiplier)`: OTHER is missing on purpose, and GAS has no merchants.
 - `transactions(id, user_id, merchant_id, amount, txn_date)`: negative amount = refund. T08 and T09 are a planted duplicate.
 
-Read `data.sql` once before you start. It's only 25 rows.
+Read `data.sql` once before you start. It's only about 25 rows.
 
-## The 25 queries
+## The 36 tasks
 | # | File | Topic |
 |---|---|---|
 | 01 | `q01_inner_join.sql` | INNER JOIN |
@@ -49,7 +49,20 @@ Read `data.sql` once before you start. It's only 25 rows.
 | 23 | `q23_find_duplicates.sql` | GROUP BY + HAVING COUNT > 1 (find duplicates) |
 | 24 | `q24_second_highest.sql` | Second highest (OFFSET, or MAX below MAX) |
 | 25 | `q25_union_all.sql` | UNION ALL + literal columns |
+| 26 | `q26_full_outer_join.sql` | FULL OUTER JOIN (and how to write it when the database has none) |
+| 27 | `q27_cross_join.sql` | CROSS JOIN |
+| 28 | `q28_select_distinct.sql` | SELECT DISTINCT |
+| 29 | `q29_like_and_strings.sql` | LIKE + UPPER / string functions |
+| 30 | `q30_between_dates.sql` | BETWEEN with dates (inclusive) |
+| 31 | `q31_is_null_trap.sql` | IS NULL (and why = NULL returns nothing) |
+| 32 | `q32_top_n_per_group.sql` | Top N per group (ROW_NUMBER <= 2) |
+| 33 | `q33_intersect_except.sql` | INTERSECT (and EXCEPT) |
+| 34 | `q34_update_with_case.sql` | UPDATE with CASE (one statement) |
+| 35 | `q35_delete_duplicates.sql` | DELETE duplicates, keep one |
+| 36 | `q36_insert_if_missing.sql` | Idempotent INSERT (INSERT ... SELECT ... WHERE NOT EXISTS) |
 
-Suggested order: 01–05 joins · 06–11 aggregates and CASE · 12–17 subqueries and CTE · 18–21 window functions · 22–25 dates, duplicates, classics.
+Suggested order: 01–05 and 26–27 joins · 06–11 and 28 aggregates, CASE, DISTINCT · 12–17 and 33 subqueries, CTE, set operators · 18–21 and 32 window functions · 22–25 and 29–31 dates, strings, NULL, classics · 34–36 UPDATE, DELETE, INSERT.
+
+When to use which: see the **C: SQL concepts** page.
 
 Want to try the same queries again later? `git stash` your answers, or copy them to a `my_answers/` folder first.

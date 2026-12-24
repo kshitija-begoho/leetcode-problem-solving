@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
- * One test per file in sql/. Each test loads a fresh in-memory H2 database
+ * One test per file in sql/. q34 to q36 change data: the test runs your statement, then reads the table.
+ * Each test loads a fresh in-memory H2 database
  * (src/main/resources/schema.sql + data.sql), runs your query and compares rows.
  *
  * Rows are compared as "col1|col2|...". Numbers are compared by value,
@@ -145,12 +146,76 @@ class SqlPracticeTest {
         check("q25_union_all", "Asha|USER", "Ben|USER", "Blue Bottle|MERCHANT", "Chen|USER", "Delta|MERCHANT", "Dina|USER", "Eli|USER", "Never Used Co|MERCHANT", "Sweetgreen|MERCHANT", "Whole Foods|MERCHANT");
     }
 
+    @Test void q26_full_outer_join() throws Exception {
+        check("q26_full_outer_join", "null|GAS", "GROCERY|GROCERY", "OTHER|null", "RESTAURANT|RESTAURANT", "TRAVEL|TRAVEL");
+    }
+
+    @Test void q27_cross_join() throws Exception {
+        check("q27_cross_join", "Asha|GAS", "Asha|GROCERY", "Asha|RESTAURANT", "Asha|TRAVEL", "Ben|GAS", "Ben|GROCERY", "Ben|RESTAURANT", "Ben|TRAVEL");
+    }
+
+    @Test void q28_select_distinct() throws Exception {
+        check("q28_select_distinct", "Boston", "NYC");
+    }
+
+    @Test void q29_like_and_strings() throws Exception {
+        check("q29_like_and_strings", "SWEETGREEN", "WHOLE FOODS");
+    }
+
+    @Test void q30_between_dates() throws Exception {
+        check("q30_between_dates", "T01", "T02", "T04", "T05");
+    }
+
+    @Test void q31_is_null_trap() throws Exception {
+        check("q31_is_null_trap", "Asha", "Eli");
+    }
+
+    @Test void q32_top_n_per_group() throws Exception {
+        check("q32_top_n_per_group", "U1|T02|250", "U1|T03|45.5", "U2|T05|15.75", "U2|T04|12.25", "U3|T07|400", "U3|T08|80.1", "U4|T12|120", "U4|T10|8.4");
+    }
+
+    @Test void q33_intersect_except() throws Exception {
+        check("q33_intersect_except", "U1", "U4");
+    }
+
+    @Test void q34_update_with_case() throws Exception {
+        checkAfterRunning("q34_update_with_case", 1, "SELECT category, multiplier FROM rewards_rules ORDER BY category",
+                "GAS|2", "GROCERY|1", "RESTAURANT|4", "TRAVEL|3");
+    }
+
+    @Test void q35_delete_duplicates() throws Exception {
+        checkAfterRunning("q35_delete_duplicates", 1, "SELECT id FROM transactions ORDER BY id",
+                "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T10", "T11", "T12");
+    }
+
+    @Test void q36_insert_if_missing() throws Exception {
+        checkAfterRunning("q36_insert_if_missing", 2, "SELECT category, multiplier FROM rewards_rules ORDER BY category",
+                "GAS|2", "GROCERY|1", "OTHER|1", "RESTAURANT|3", "TRAVEL|2");
+    }
+
     // ---------- helpers ----------
 
     private void check(String file, String... expectedRows) throws Exception {
+        assertEquals(List.of(expectedRows), rows(yourSql(file)));
+    }
+
+    /** For UPDATE / DELETE / INSERT tasks: run your statement `times` times, then check the table with verifySql. */
+    private void checkAfterRunning(String file, int times, String verifySql, String... expectedRows) throws Exception {
+        String sql = yourSql(file);
+        try (Statement st = db.createStatement()) {
+            for (int i = 0; i < times; i++) st.execute(sql);
+        }
+        assertEquals(List.of(expectedRows), rows(verifySql));
+    }
+
+    private String yourSql(String file) throws Exception {
         String sql = stripComments(read("sql/" + file + ".sql"));
         if (sql.isEmpty()) fail("Write your query in sql/" + file + ".sql");
         if (sql.endsWith(";")) sql = sql.substring(0, sql.length() - 1);
+        return sql;
+    }
+
+    private List<String> rows(String sql) throws Exception {
         List<String> actual = new ArrayList<>();
         try (Statement st = db.createStatement(); ResultSet rs = st.executeQuery(sql)) {
             int cols = rs.getMetaData().getColumnCount();
@@ -160,7 +225,7 @@ class SqlPracticeTest {
                 actual.add(String.join("|", cells));
             }
         }
-        assertEquals(List.of(expectedRows), actual);
+        return actual;
     }
 
     private static String normalize(String value) {
