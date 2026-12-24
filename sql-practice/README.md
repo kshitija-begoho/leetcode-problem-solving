@@ -3,7 +3,7 @@
 36 small SQL tasks on one rewards dataset (33 queries and 3 data changes). Each file in `sql/` has the task written at the top. Write the query under it, then run its test.
 
 ## Setup (once)
-Same as `bilt-rewards-drill`: **File → Open → `sql-practice/build.gradle` → Open as Project**. The database is in-memory H2, so there's nothing to install.
+Same as `bilt-rewards-drill`: **File → Open → `sql-practice/build.gradle` → Open as Project**. The database is H2 (H2 Database Engine, a small Java database) running in memory, so there's nothing to install.
 
 ## How to practice
 1. Open `sql/qNN_....sql` and read the task in the comment.
@@ -40,7 +40,7 @@ Read `data.sql` once before you start. It's only about 25 rows.
 | 14 | `q14_not_exists.sql` | NOT EXISTS (correlated) |
 | 15 | `q15_correlated_subquery_max.sql` | Correlated subquery |
 | 16 | `q16_derived_table_avg.sql` | Subquery in FROM (derived table) |
-| 17 | `q17_cte.sql` | WITH (CTE) |
+| 17 | `q17_cte.sql` | WITH (CTE = Common Table Expression) |
 | 18 | `q18_row_number_latest.sql` | ROW_NUMBER() OVER (PARTITION BY ...) |
 | 19 | `q19_rank_vs_dense_rank.sql` | RANK() and DENSE_RANK() |
 | 20 | `q20_running_total.sql` | SUM() OVER (ORDER BY ...) running total |
@@ -61,7 +61,7 @@ Read `data.sql` once before you start. It's only about 25 rows.
 | 35 | `q35_delete_duplicates.sql` | DELETE duplicates, keep one |
 | 36 | `q36_insert_if_missing.sql` | Idempotent INSERT (INSERT ... SELECT ... WHERE NOT EXISTS) |
 
-Suggested order: 01–05 and 26–27 joins · 06–11 and 28 aggregates, CASE, DISTINCT · 12–17 and 33 subqueries, CTE, set operators · 18–21 and 32 window functions · 22–25 and 29–31 dates, strings, NULL, classics · 34–36 UPDATE, DELETE, INSERT.
+Suggested order: 01–05 and 26–27 joins · 06–11 and 28 aggregates, CASE, DISTINCT · 12–17 and 33 subqueries, CTE (Common Table Expression), set operators · 18–21 and 32 window functions · 22–25 and 29–31 dates, strings, NULL, classics · 34–36 UPDATE, DELETE, INSERT.
 
 When to use which: see the **C: SQL concepts** page.
 

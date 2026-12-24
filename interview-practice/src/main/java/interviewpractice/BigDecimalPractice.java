@@ -64,7 +64,7 @@ public class BigDecimalPractice {
         throw new UnsupportedOperationException("TODO");
     }
 
-    /** amount plus tax at taxPercent (e.g. 8.875 for NYC), rounded to cents, halves up. */
+    /** amount plus tax at taxPercent (for example 8.875 for New York City), rounded to cents, halves up. */
     public BigDecimal addTax(BigDecimal amount, BigDecimal taxPercent) {
         throw new UnsupportedOperationException("TODO");
     }
@@ -96,7 +96,7 @@ public class BigDecimalPractice {
     }
 
     /**
-     * Parse money text from a CSV: " $1,234.50 " -> 1234.50. Allow spaces, one leading $, and commas.
+     * Parse money text from a CSV (comma-separated values) file: " $1,234.50 " -> 1234.50. Allow spaces, one leading $, and commas.
      * Throw IllegalArgumentException for anything else ("abc", "", null).
      */
     public BigDecimal parseMoney(String text) {
