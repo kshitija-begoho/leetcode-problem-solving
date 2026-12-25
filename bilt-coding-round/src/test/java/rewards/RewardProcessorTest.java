@@ -86,7 +86,7 @@ class RewardProcessorTest {
             }
             return 4;
         });
-
+        //order should be last in first out (reversed) and recovers bonus is not correct, fetch from rewards table
         assertEquals(Map.of("recovers", new Points(9, 4), "unavailable", new Points(11, 0),
                 "next", new Points(5, 4)), rewards());
         assertEquals(Map.of("recovers", 2, "unavailable", 2, "next", 1), attempts);

@@ -18,7 +18,7 @@ public final class RewardProcessor {
         this.repository = new RewardRepository(database);
     }
 
-    public void process(Reader input) throws IOException, SQLException {
+    public void process(Reader input) throws IOException, SQLException,BonusClient.Unavailable  {
         for (Transaction transaction : csv.read(input)) {
             try {
                 if (repository.stage(transaction)) {
@@ -38,11 +38,21 @@ public final class RewardProcessor {
         }
     }
 
-    private int fetchBonus(String transactionId) {
+    private int fetchBonus(String transactionId) throws BonusClient.Unavailable{
         try {
             return bonusClient.pointsFor(transactionId);
         } catch (BonusClient.Unavailable failure) {
+            if(!failure.isRetryable())
+            {
+                return 0;
+            }
+             try {
+            return bonusClient.pointsFor(transactionId);
+        } catch (BonusClient.Unavailable secondFailure) {
             return 0;
         }
+           
+        }
+        
     }
 }
