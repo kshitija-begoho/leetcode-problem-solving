@@ -1,0 +1,14 @@
+transaction_id,merchant_code,amount
+sale-1,M672,12.50
+no-amount,M672
+later-valid,M672,bad
+extra-field,M672,15.00,extra
+missing-code,,3.00
+,M672,18.00
+negative,M672,-2.00
+too-precise,M672,2.125
+too-large,M672,100000.01
+
+sale-1,M672,72.50
+later-valid,M672,3.00
+sale-2, M672, 9.99
